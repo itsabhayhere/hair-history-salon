@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hair History Unisex Salon | Janakpuri</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- RESET & VARIABLES --- */
+        :root {
+            --bg-black: #050505;
+            --bg-dark: #121212;
+            --bg-card: #1a1a1a;
+            --gold: #D4AF37;
+            --white: #ffffff;
+            --gray: #a0a0a0;
+            --google-blue: #4285F4;
+            --google-red: #DB4437;
+            --google-yellow: #F4B400;
+            --google-green: #0F9D58;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--bg-black);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* --- ANIMATION CLASSES --- */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-100 { transition-delay: 0.1s; }
+        .delay-200 { transition-delay: 0.2s; }
+        .delay-300 { transition-delay: 0.3s; }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 10px;
+            color: var(--gold);
+        }
+
+        h3.menu-title {
+            font-size: 1.8rem;
+            color: var(--white);
+            margin-bottom: 30px;
+            text-align: center;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        p.subtitle {
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 50px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            margin: 5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-fill {
+            background-color: var(--gold);
+            color: black;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        /* --- HEADER --- */
+        header {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            padding: 30px 5%;
+            display: flex;
+            justify-content: center;
+            z-index: 10;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 3px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+        }
+        .logo span { color: var(--gold); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            opacity: 0;
+            animation: heroFadeIn 1s ease-out 0.5s forwards;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #ddd;
+            margin-bottom: 30px;
+            max-width: 600px;
+            opacity: 0;
+            animation: heroFadeIn 1s ease-out 0.8s forwards;
+        }
+
+        .hero-btns {
+            opacity: 0;
+            animation: heroFadeIn 1s ease-out 1.1s forwards;
+        }
+
+        @keyframes heroFadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about {
+            padding: 100px 10%;
+            background-color: var(--bg-dark);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .about-img { flex: 1; min-width: 300px; }
+        .about-img img {
+            width: 100%;
+            border-radius: 2px;
+            filter: grayscale(20%);
+            box-shadow: -15px 15px 0 rgba(212, 175, 55, 0.1);
+            transition: transform 0.5s ease;
+        }
+        .about-img:hover img { transform: scale(1.02); }
+        .about-text { flex: 1; min-width: 300px; }
+        .rating-pill {
+            display: inline-block;
+            background: #222;
+            padding: 5px 15px;
+            border-radius: 50px;
+            border: 1px solid #333;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+        .rating-pill i { color: var(--gold); }
+
+        /* --- SERVICES --- */
+        .services {
+            padding: 100px 5%;
+            background-color: var(--bg-black);
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            padding: 40px 20px;
+            text-align: center;
+            border: 1px solid #2a2a2a;
+            transition: all 0.4s ease;
+            position: relative;
+            top: 0;
+        }
+
+        .card:hover { 
+            border-color: var(--gold); 
+            background: #222;
+            top: -10px;
+        }
+
+        .card i {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+            transition: transform 0.4s;
+        }
+        .card:hover i { transform: scale(1.2); }
+        .card h3 { margin-bottom: 10px; font-size: 1.2rem; }
+        .card p { font-size: 0.9rem; color: var(--gray); }
+
+        /* --- PRICING SECTION --- */
+        .pricing {
+            padding: 100px 10%;
+            background-color: var(--bg-dark);
+            background-image: radial-gradient(circle at top right, #1a1a1a 0%, transparent 40%);
+        }
+
+        .pricing-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 60px;
+            justify-content: center;
+        }
+
+        .pricing-column {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+        }
+
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .price-item .name {
+            font-weight: 700;
+            color: #ddd;
+            font-size: 1rem;
+            position: relative;
+            z-index: 2;
+            padding-right: 10px;
+            background: var(--bg-dark); /* Masks the dots */
+        }
+
+        .price-item .dots {
+            flex-grow: 1;
+            border-bottom: 1px dotted #444;
+            margin: 0 5px;
+            position: relative;
+            top: -5px;
+        }
+
+        .price-item .cost {
+            font-weight: 700;
+            color: var(--gold);
+            font-size: 1.1rem;
+            padding-left: 10px;
+            background: var(--bg-dark);
+            z-index: 2;
+        }
+
+        /* --- GALLERY --- */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+            background: #000;
+        }
+
+        .gallery-item {
+            height: 350px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #000;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease, filter 0.6s ease;
+            filter: grayscale(100%);
+            opacity: 0.8;
+        }
+
+        .gallery-item:hover img {
+            filter: grayscale(0%);
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        /* --- GOOGLE REVIEWS SECTION --- */
+        .testimonials {
+            padding: 100px 5%;
+            background-color: var(--bg-black);
+            text-align: center;
+        }
+
+        .google-summary {
+            background: #fff;
+            color: #333;
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 20px;
+            border-radius: 8px;
+            margin-bottom: 50px;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+        }
+
+        .google-logo {
+            font-family: 'Product Sans', Arial, sans-serif;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+        .g-blue { color: var(--google-blue); }
+        .g-red { color: var(--google-red); }
+        .g-yellow { color: var(--google-yellow); }
+        .g-green { color: var(--google-green); }
+
+        .google-rating-score {
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-right: 5px;
+        }
+
+        .google-stars {
+            color: var(--google-yellow);
+            margin-right: 10px;
+        }
+
+        .reviews-container {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding-bottom: 20px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--gold) #222;
+            justify-content: flex-start;
+            scroll-snap-type: x mandatory;
+        }
+        
+        @media(min-width: 1024px) {
+            .reviews-container { justify-content: center; }
+        }
+
+        .reviews-container::-webkit-scrollbar { height: 8px; }
+        .reviews-container::-webkit-scrollbar-track { background: #222; }
+        .reviews-container::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 4px; }
+
+        .review-card {
+            min-width: 300px;
+            max-width: 350px;
+            background: var(--bg-card);
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: left;
+            flex-shrink: 0;
+            scroll-snap-align: center;
+            transition: transform 0.3s;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            border-color: #555;
+        }
+
+        .reviewer-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .reviewer-initial {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #673AB7; 
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 12px;
+            font-size: 1.1rem;
+        }
+        
+        .bg-r { background-color: #E91E63; }
+        .bg-s { background-color: #2196F3; }
+        .bg-a { background-color: #FF5722; }
+
+        .reviewer-info h4 {
+            font-family: 'Lato', sans-serif;
+            font-size: 1rem;
+            margin-bottom: 2px;
+            color: #eee;
+        }
+
+        .reviewer-info span {
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        .card-stars {
+            color: var(--google-yellow);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .review-text {
+            color: #ccc;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .google-icon-small {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            width: 20px;
+            height: 20px;
+            opacity: 0.7;
+        }
+
+        /* --- CONTACT / FOOTER --- */
+        .contact {
+            padding: 80px 20px;
+            background: #000;
+            text-align: center;
+            border-top: 1px solid #222;
+        }
+
+        .contact-details {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+
+        .contact-box i { 
+            color: var(--gold); font-size: 1.5rem; margin-bottom: 15px; display: block; 
+            transition: transform 0.3s;
+        }
+        .contact-box:hover i { transform: scale(1.2); }
+        .contact-box p { color: #888; font-size: 0.9rem; line-height: 1.6; }
+
+        /* --- FLOATERS --- */
+        .wa-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+            z-index: 100;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+        .wa-float:hover { transform: scale(1.1); }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* --- MOBILE RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .about { flex-direction: column; padding: 60px 5%; }
+            .gallery { grid-template-columns: repeat(2, 1fr); }
+            .gallery-item { height: 250px; }
+            .contact-details { flex-direction: column; gap: 30px; }
+            .pricing-column { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">HAIR <span>HISTORY</span></div>
+    </header>
+
+    <section class="hero">
+        <h1>Premium Grooming<br>in Janakpuri</h1>
+        <p>A luxury unisex salon experience defined by style, precision, and elegance.</p>
+        <div class="hero-btns">
+            <a href="#contact" class="btn btn-fill">Book Appointment</a>
+            <a href="tel:+919876543210" class="btn">Call Now</a>
+        </div>
+    </section>
+
+    <section class="about">
+        <div class="about-img fade-in-up">
+            <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?q=80&w=800&auto=format&fit=crop" alt="Stylist Working">
+        </div>
+        <div class="about-text fade-in-up delay-200">
+            <div class="rating-pill"><i class="fas fa-star"></i> 4.8 Rating</div>
+            <h3>Redefining Your Look</h3>
+            <p style="color: #bbb; line-height: 1.8; margin-top: 20px;">
+                Welcome to Hair History, Janakpuri’s premier destination for luxury hair and skin care. We don't just cut hair; we engineer confidence. 
+                <br><br>
+                With a blend of modern aesthetics and traditional barbering, our salon offers a sanctuary from the city noise. Whether it's a sharp fade, a texture change, or a bridal makeover, trust history in the making.
+            </p>
+        </div>
+    </section>
+
+    <section class="services">
+        <h2 class="fade-in-up">Our Expertise</h2>
+        <p class="subtitle fade-in-up delay-100">Curated for Him & Her</p>
+        
+        <div class="service-grid">
+            <div class="card fade-in-up delay-100">
+                <i class="fas fa-cut"></i>
+                <h3>Precision Cuts</h3>
+                <p>Tailored haircuts that suit your face shape and lifestyle.</p>
+            </div>
+            <div class="card fade-in-up delay-200">
+                <i class="fas fa-pump-soap"></i>
+                <h3>Color & Texture</h3>
+                <p>Premium ammonia-free coloring, highlights, and keratin.</p>
+            </div>
+            <div class="card fade-in-up delay-300">
+                <i class="fas fa-user-tie"></i>
+                <h3>Grooming</h3>
+                <p>Luxury beard sculpting, hot towel shaves, and facials.</p>
+            </div>
+            <div class="card fade-in-up delay-300">
+                <i class="fas fa-gem"></i>
+                <h3>Bridal Studio</h3>
+                <p>Complete wedding packages for the bride and groom.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="pricing">
+        <h2 class="fade-in-up">Price Menu</h2>
+        <p class="subtitle fade-in-up delay-100">Transparent Pricing, Premium Service</p>
+
+        <div class="pricing-container">
+            <div class="pricing-column fade-in-up delay-100">
+                <h3 class="menu-title"><i class="fas fa-mars"></i> For Him</h3>
+                
+                <div class="price-item"><span class="name">Classic Haircut</span><span class="dots"></span><span class="cost">₹350</span></div>
+                <div class="price-item"><span class="name">Fade / Style Cut</span><span class="dots"></span><span class="cost">₹450</span></div>
+                <div class="price-item"><span class="name">Beard Trim & Shape</span><span class="dots"></span><span class="cost">₹250</span></div>
+                <div class="price-item"><span class="name">Charcoal Facial</span><span class="dots"></span><span class="cost">₹1200</span></div>
+                <div class="price-item"><span class="name">Hair Spa</span><span class="dots"></span><span class="cost">₹999</span></div>
+                 <div class="price-item"><span class="name">Global Color</span><span class="dots"></span><span class="cost">₹1500+</span></div>
+            </div>
+
+            <div class="pricing-column fade-in-up delay-200">
+                <h3 class="menu-title"><i class="fas fa-venus"></i> For Her</h3>
+                <div class="price-item"><span class="name">Change of Style</span><span class="dots"></span><span class="cost">₹750</span></div>
+                <div class="price-item"><span class="name">Split End Trim</span><span class="dots"></span><span class="cost">₹450</span></div>
+                <div class="price-item"><span class="name">Root Touch Up</span><span class="dots"></span><span class="cost">₹1200</span></div>
+                <div class="price-item"><span class="name">Global Hair Color</span><span class="dots"></span><span class="cost">₹3500+</span></div>
+                <div class="price-item"><span class="name">Keratin Treatment</span><span class="dots"></span><span class="cost">₹4000+</span></div>
+                <div class="price-item"><span class="name">O3+ Whitening Facial</span><span class="dots"></span><span class="cost">₹2500</span></div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px;" class="fade-in-up delay-300">
+             <a href="#contact" class="btn btn-fill">Book Appointment</a>
+        </div>
+    </section>
+
+    <section class="gallery">
+        <div class="gallery-item fade-in-up delay-100">
+            <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?q=80&w=600&auto=format&fit=crop" alt="Men Grooming">
+        </div>
+        <div class="gallery-item fade-in-up delay-200">
+            <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?q=80&w=600&auto=format&fit=crop" alt="Women Styling">
+        </div>
+        <div class="gallery-item fade-in-up delay-300">
+            <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?q=80&w=600&auto=format&fit=crop" alt="Salon Tools">
+        </div>
+        <div class="gallery-item fade-in-up delay-300">
+            <img src="https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?q=80&w=600&auto=format&fit=crop" alt="Hair Spa">
+        </div>
+    </section>
+
+    <section class="testimonials fade-in-up">
+        <h2>Client Love</h2>
+        <p class="subtitle">What Janakpuri is saying about us</p>
+
+        <div class="google-summary">
+            <div class="google-logo">
+                <span class="g-blue">G</span><span class="g-red">o</span><span class="g-yellow">o</span><span class="g-blue">g</span><span class="g-green">l</span><span class="g-red">e</span>
+            </div>
+            <div class="google-rating-score">4.8</div>
+            <div class="google-stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+            </div>
+            <div style="color: #666; font-size: 0.9rem;">(128 Reviews)</div>
+        </div>
+
+        <div class="reviews-container">
+            
+            <div class="review-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google" class="google-icon-small">
+                <div class="reviewer-header">
+                    <div class="reviewer-initial bg-r">R</div>
+                    <div class="reviewer-info">
+                        <h4>Rahul Sharma</h4>
+                        <span>2 weeks ago</span>
+                    </div>
+                </div>
+                <div class="card-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">"Hands down the best salon in Janakpuri. The ambiance is dark and premium, not like the usual bright salons. Got a fade and beard trim, very professional staff."</p>
+            </div>
+
+            <div class="review-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google" class="google-icon-small">
+                <div class="reviewer-header">
+                    <div class="reviewer-initial bg-s">S</div>
+                    <div class="reviewer-info">
+                        <h4>Sneha Verma</h4>
+                        <span>1 month ago</span>
+                    </div>
+                </div>
+                <div class="card-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">"Visited for hair color and spa. They use genuine products and the pricing is transparent. Loved the coffee they served too! Highly recommended."</p>
+            </div>
+
+            <div class="review-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google" class="google-icon-small">
+                <div class="reviewer-header">
+                    <div class="reviewer-initial bg-a">A</div>
+                    <div class="reviewer-info">
+                        <h4>Amit Kumar</h4>
+                        <span>3 days ago</span>
+                    </div>
+                </div>
+                <div class="card-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                </div>
+                <p class="review-text">"Great service and vibe. The wait time was a bit long on Sunday, but the haircut was worth it. Book an appointment before going."</p>
+            </div>
+
+             <div class="review-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt="Google" class="google-icon-small">
+                <div class="reviewer-header">
+                    <div class="reviewer-initial bg-r" style="background: #9C27B0;">P</div>
+                    <div class="reviewer-info">
+                        <h4>Priya Singh</h4>
+                        <span>2 months ago</span>
+                    </div>
+                </div>
+                <div class="card-stars">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">"Got my bridal makeup done here. They made me look flawless without making it look heavy. The staff is very polite."</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2 class="fade-in-up">Visit Us</h2>
+        <p style="color: #666; margin-top: 10px;" class="fade-in-up">Walk-ins Welcome • Appointments Recommended</p>
+
+        <div class="contact-details fade-in-up delay-200">
+            <div class="contact-box">
+                <i class="fas fa-map-marker-alt"></i>
+                <p>Block C, Main Market,<br>Janakpuri, New Delhi - 58</p>
+            </div>
+            <div class="contact-box">
+                <i class="fas fa-phone"></i>
+                <p>+91 98765 43210<br>+91 11 2555 0000</p>
+            </div>
+            <div class="contact-box">
+                <i class="fas fa-clock"></i>
+                <p>Open Daily<br>10:00 AM - 9:00 PM</p>
+            </div>
+        </div>
+
+        <div class="fade-in-up delay-300" style="width: 100%; height: 350px; max-width: 900px; margin: 0 auto; border: 1px solid #333;">
+             <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.668560768656!2d77.0898!3d28.6149!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d04b611e309d9%3A0x606558661f433989!2sJanakpuri%2C%20New%20Delhi%2C%20Delhi!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+                width="100%" 
+                height="100%" 
+                style="border:0; filter: invert(90%) hue-rotate(180deg);" 
+                allowfullscreen="" 
+                loading="lazy">
+            </iframe>
+        </div>
+
+        <p style="margin-top: 40px; font-size: 0.8rem; color: #444;">© 2026 Hair History Unisex Salon. Designed by Tzex.</p>
+    </section>
+
+    <a href="https://wa.me/919876543210" class="wa-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        const hiddenElements = document.querySelectorAll('.fade-in-up');
+        hiddenElements.forEach((el) => observer.observe(el));
+    </script>
+
+</body>
+</html>
